@@ -28,8 +28,7 @@
   --video-bg: #595959;        /* dark box around the music video */
   --card-width: 820px;        /* width of each project box */
   --card-gap: 50px;           /* space between boxes */
-  --card-pad: 3px;            /* gap between the box edge and the pictures */
-  --card-media-gap: 43px;     /* gap between picture columns */
+  --back-size: 18px;          /* "< back" link */
   --card-border: #595959;
   --card-shadow: 0 7.5px 12px rgba(89, 89, 89, 0.5);
   --card-text-size: 14px;
@@ -160,11 +159,36 @@ ul ul {
   text-underline-offset: 5px;
 }
 
+/* "< back" in the top-right corner, level with the title */
+.projects .back {
+  position: absolute;
+  top: var(--home-top);
+  right: var(--home-left);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.projects .back a {
+  color: var(--heading-color);
+  font-family: var(--home-font);
+  font-size: var(--back-size);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  transition: background-color var(--bar-fade) ease, color var(--bar-fade) ease;
+}
+
+.projects .back a:hover,
+.projects .back a:focus-visible {
+  background-color: var(--heading-color);
+  color: var(--background);
+  outline: none;
+}
+
 /* the bordered boxes, one per project */
 .card {
   max-width: var(--card-width);
   margin-bottom: var(--card-gap);
-  padding: 0 var(--card-pad) 24px;
+  padding: 0 0 24px;       /* photos sit flush against the border */
   background: var(--background);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
@@ -172,7 +196,7 @@ ul ul {
 
 .card-title {
   margin: 0;
-  padding: 10px 4px 22px;
+  padding: 10px 7px 22px;
   color: var(--text-color);
   font-family: var(--project-font);
   font-size: var(--project-title-size);
@@ -185,16 +209,15 @@ ul ul {
   font-style: italic;
 }
 
-/* pictures: two columns, numbers are the slide's box widths */
+/* pictures: the numbers are the slide's box sizes */
 .card-media {
   display: grid;
-  gap: 0 var(--card-media-gap);
 }
 
 .card .media {
   display: block;          /* beats .fade-up's inline-block */
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   background: var(--media-bg);
 }
@@ -207,23 +230,27 @@ ul ul {
   min-width: 0;
 }
 
-.rabbit .card-media { grid-template-columns: 554fr 266fr; }
+/* rabbitZero: render on the left, two photos stacked on the right */
+.rabbit .card-media { grid-template-columns: 554fr 264fr; }
 .rabbit .media.main { aspect-ratio: 554 / 419; }
-.rabbit .side { width: 66%; justify-self: center; }
-.rabbit .side .media { height: auto; aspect-ratio: 176 / 198; }
+.rabbit .side { width: 70.8%; margin-left: 16.7%; }
+.rabbit .media.top { aspect-ratio: 187 / 202; }
+.rabbit .media.bottom { aspect-ratio: 187 / 194; }
 
-.swerve .card-media { grid-template-columns: 332fr 457fr; }
+/* differential swerve: gif on the left; render, video and photo on the right */
+.swerve .card-media { grid-template-columns: 332fr 466fr; gap: 0 22px; }
 .swerve .media.main { aspect-ratio: 332 / 419; }
-.swerve .side .media { height: auto; aspect-ratio: 457 / 210; }
+.swerve .media.render { width: 94.2%; aspect-ratio: 439 / 202; }
 
 .swerve .bottom-row {
   display: grid;
-  grid-template-columns: 236fr 187fr;
-  gap: 15px;
-  width: 93%;
+  grid-template-columns: 158fr 244fr;
+  gap: 28px;
+  width: 92.3%;
 }
 
-.swerve .bottom-row .media { aspect-ratio: 236 / 149; }
+.swerve .media.video { aspect-ratio: 158 / 186; }
+.swerve .media.photo { aspect-ratio: 244 / 186; }
 
 /* the music video sits in the dark "video" box (it's a tall phone video,
    so it's letterboxed; change contain to cover to fill the box instead) */
@@ -232,14 +259,16 @@ ul ul {
   background: var(--video-bg);
 }
 
-.mouse .card-media { grid-template-columns: 505fr 297fr; gap: 17px; }
-.mouse .media { aspect-ratio: auto; height: 329px; }
+/* custom mouse: two photos side by side */
+.mouse .card-media { grid-template-columns: 505fr 297fr; gap: 18px; }
+.mouse .media.wide { aspect-ratio: 505 / 329; }
+.mouse .media.narrow { aspect-ratio: 297 / 329; }
 
 /* writing under the pictures */
 .card-text {
   display: grid;
-  grid-template-columns: 538fr 282fr;
-  gap: 0 var(--card-media-gap);
+  grid-template-columns: 539fr 279fr;
+  padding: 8px 9px 0;     /* the slide's text-box inset */
   font-size: var(--card-text-size);
   line-height: 1.15;
 }
@@ -249,7 +278,10 @@ ul ul {
   grid-column: 1 / -1;
 }
 
-.rabbit .card-text .about { grid-column: auto; }
+.rabbit .card-text .about {
+  grid-column: auto;
+  max-width: 470px;
+}
 
 .card-text p {
   margin: 0 0 1.15em;     /* one blank line between paragraphs, like the slide */
@@ -263,12 +295,6 @@ ul ul {
 .card-text ul {
   padding-left: 36px;
 }
-
-.card-text {
-  padding: 8px 7px 0;     /* the slide's text-box inset */
-}
-
-.rabbit .card-text .about { max-width: 470px; }
 
 /* Phones: smaller text, links spread evenly */
 @media (max-width: 700px) {
@@ -302,6 +328,11 @@ ul ul {
     padding: 32px 16px 48px;
   }
 
+  .projects .back {
+    top: 32px;
+    right: 16px;
+  }
+
   .card-media,
   .card-text,
   .rabbit .card-media,
@@ -312,20 +343,22 @@ ul ul {
   }
 
   .rabbit .side,
+  .swerve .media.render,
   .swerve .bottom-row {
     width: 100%;
+    margin: 0;
   }
 
   .rabbit .side {
     flex-direction: row;
   }
 
-  .mouse .media {
-    height: auto;
+  .rabbit .side .media {
+    width: calc(50% - 10px);
   }
 
   .card-text {
-    margin-top: 16px;
+    margin-top: 8px;
   }
 }
 

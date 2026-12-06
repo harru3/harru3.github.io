@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects · Harry X. Yu</title>
+  <title>projects · harryYu</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
@@ -21,6 +21,7 @@
   <div class="page">
 
     <h1 class="page-title">projects</h1>
+    <p class="back"><a href="index.html">&lt; back</a></p>
 
     <!-- CARD: RABBITZERO -->
     <section class="card rabbit">
@@ -28,8 +29,8 @@
       <div class="card-media">
         <img class="media main" src="images/rabbit-render.jpg" alt="rabbitZero arm render">
         <div class="side">
-          <img class="media" src="images/rabbit-photo-1.jpg" alt="rabbitZero build photo">
-          <img class="media" src="images/rabbit-photo-2.jpg" alt="rabbitZero build photo">
+          <img class="media top" src="images/rabbit-photo-1.jpg" alt="rabbitZero build photo">
+          <img class="media bottom" src="images/rabbit-photo-2.jpg" alt="rabbitZero build photo">
         </div>
       </div>
       <div class="card-text">
@@ -62,11 +63,11 @@
       <div class="card-media">
         <img class="media main" src="images/swerve.gif" alt="Differential swerve drive being driven with a controller">
         <div class="side">
-          <img class="media" src="images/swerve-render.jpg" alt="Differential swerve render">
+          <img class="media render" src="images/swerve-render.jpg" alt="Differential swerve render">
           <div class="bottom-row">
             <!-- the swerve playing music: loads only its first frame until someone presses play -->
             <video class="media video" src="videos/swerve-music.mp4" poster="videos/swerve-music.jpg" controls preload="metadata" playsinline></video>
-            <img class="media" src="images/swerve-photo.jpg" alt="Differential swerve photo">
+            <img class="media photo" src="images/swerve-photo.jpg" alt="Differential swerve photo">
           </div>
         </div>
       </div>
@@ -83,8 +84,8 @@
     <section class="card mouse">
       <h2 class="card-title">custom mouse</h2>
       <div class="card-media">
-        <img class="media" src="images/mouse-1.jpg" alt="Custom mouse">
-        <img class="media" src="images/mouse-2.jpg" alt="Custom mouse internals">
+        <img class="media wide" src="images/mouse-1.jpg" alt="Custom mouse">
+        <img class="media narrow" src="images/mouse-2.jpg" alt="Custom mouse internals">
       </div>
       <div class="card-text">
         <div class="about">

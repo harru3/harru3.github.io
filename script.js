@@ -28,7 +28,7 @@ document.querySelectorAll('li').forEach(li => {
 
 // Every "line" on the page, top to bottom
 const lines = [...document.querySelectorAll(
-  'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link'
+  'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link, .media'
 )].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 
 lines.forEach((el, i) => {

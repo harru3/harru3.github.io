@@ -14,6 +14,7 @@ const TEXT_OVERLAP = 12;     // px the dots are allowed to creep under the text 
 const EDGE_DOT = 0.2;       // dot size right at the text edge, as a fraction of full size
 const FADE_WIDTH = 0.7;     // how far the fade reaches, as a fraction of the gap between text and screen edge
 const EDGE_WOBBLE = 12;     // px the fading edge waves in and out (only ever away from the text)
+const SIDES = 'right';      // 'right' = dots only right of the text, 'both' = both sides
 
 /* ========================================================= */
 
@@ -83,7 +84,7 @@ const EDGE_WOBBLE = 12;     // px the fading edge waves in and out (only ever aw
     v = MIN_DOT_SIZE + (1 - MIN_DOT_SIZE) * Math.min(1, Math.max(0, v));
 
     // fade out toward the text column on both sides, with a wavy edge
-    const right = x > (colLeft + colRight) / 2;
+    const right = SIDES === 'right' || x > (colLeft + colRight) / 2;
     const gap = right ? W - colRight : colLeft;         // space between text and screen edge
     const dist = right ? x - colRight : colLeft - x;    // how far this dot is from the text
     const wobble = EDGE_WOBBLE * (0.5 + 0.3 * Math.sin(y * 0.006 + t * 0.8)
@@ -117,7 +118,8 @@ const EDGE_WOBBLE = 12;     // px the fading edge waves in and out (only ever aw
     const reach = Math.hypot(W, H);
     const cx = W / 2, cy = H / 2;
     const pad = spacing;
-    const skipFrom = colLeft + TEXT_OVERLAP, skipTo = colRight - TEXT_OVERLAP;
+    const skipFrom = SIDES === 'right' ? -Infinity : colLeft + TEXT_OVERLAP;
+    const skipTo = colRight - TEXT_OVERLAP;
     const minR = 0.3;   // skip dots too small to see
     for (let i = -reach; i <= reach; i += spacing) {
       // range of j that keeps x and y on screen for this row
@@ -140,10 +142,12 @@ const EDGE_WOBBLE = 12;     // px the fading edge waves in and out (only ever aw
       }
     }
 
-    // only copy the two side strips; the middle under the text stays empty
-    const leftW = Math.min(PW, Math.ceil((skipFrom + spacing) * dpr));
+    // only copy the side strips; the area under the text stays empty
     const rightX = Math.max(0, Math.floor((skipTo - spacing) * dpr));
-    ctx.putImageData(image, 0, 0, 0, 0, leftW, PH);
+    if (SIDES !== 'right') {
+      const leftW = Math.min(PW, Math.ceil((skipFrom + spacing) * dpr));
+      ctx.putImageData(image, 0, 0, 0, 0, leftW, PH);
+    }
     ctx.putImageData(image, 0, 0, rightX, 0, PW - rightX, PH);
   }
 

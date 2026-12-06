@@ -18,6 +18,27 @@
   --bar-fade: 0.3s;           /* how long the hover fade takes */
 
   --column-width: 662px;      /* width of the centered text column */
+
+  /* projects page */
+  --project-font: "Doto", var(--font);  /* dot-matrix font for project names (Google Fonts) */
+  --project-title-size: 32px;
+  --project-title-weight: 900;         /* Doto goes from 100 (thin dots) to 900 (fat dots) */
+  --spec-size: 16.5px;        /* bullet list next to each project */
+  --media-bg: #eeeeee;        /* grey behind 3D views and gifs */
+  --media-radius: 0px;        /* rounded corners on the boxes */
+
+  /* homepage (slide 1 of "website drafting") */
+  --home-font: "Doto", var(--font);  /* dot-matrix font for the name + links */
+  --home-left: 80px;          /* gap between the screen's left edge and the text */
+  --home-top: 63px;           /* gap above the name */
+  --home-width: 814px;        /* width of the text column */
+  --home-name-size: 32px;
+  --home-name-weight: 700;
+  --home-nav-size: 21px;
+  --home-nav-weight: 400;
+  --home-nav-tab: 36px;       /* tab stops between the links (Slides uses 36) */
+  --home-bio-size: 16px;
+  --home-text-size: 16px;     /* lists + their headings */
 }
 
 /* ========================================================= */
@@ -111,6 +132,112 @@ ul ul {
   white-space: nowrap;   /* keeps words like "off-road" from splitting across lines */
 }
 
+/* =========================================================
+   PROJECTS PAGE
+   ========================================================= */
+.page-title {
+  text-align: center;
+}
+
+.project {
+  margin-top: 40px;
+}
+
+.project-title {
+  margin: 0 0 14px;
+  color: var(--text-color);
+  font-family: var(--project-font);
+  font-size: var(--project-title-size);
+  font-weight: var(--project-title-weight);
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.project-title.right {
+  text-align: right;
+}
+
+.project-row {
+  display: grid;
+  align-items: start;
+}
+
+/* 3D view on the left, specs on the right */
+.project-row.rabbit {
+  grid-template-columns: 61fr 39fr;
+  gap: 20px;
+}
+
+/* two boxes side by side */
+.project-row.pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  background: var(--media-bg);
+  border-radius: var(--media-radius);
+  overflow: hidden;
+}
+
+.rabbit .media {
+  aspect-ratio: 423 / 261;
+}
+
+.pair .media {
+  aspect-ratio: 321 / 242;
+}
+
+/* the gif is taller than its box: crop it, keeping the robot in view */
+.media.gif {
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.media.model {
+  display: flex;   /* centers the Onshape link (beats .fade-up's display) */
+  align-items: center;
+  justify-content: center;
+}
+
+.model-link {
+  color: var(--text-color);
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+
+.model-link:hover {
+  color: var(--heading-color);
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+}
+
+.specs {
+  padding-left: 24px;
+  font-size: var(--spec-size);
+}
+
+.wip {
+  margin: 56px 0 0;
+  text-align: center;
+  font-size: 20px;
+}
+
+.back {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.back a {
+  color: var(--text-color);
+}
+
 /* Phones: smaller text, links spread evenly */
 @media (max-width: 700px) {
   :root {
@@ -134,6 +261,115 @@ ul ul {
 
   .done h2 {
     margin-top: 26px;
+  }
+
+  /* projects: stack boxes and specs on top of each other */
+  .project-row.rabbit,
+  .project-row.pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-title.right {
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   HOMEPAGE — left-aligned layout from slide 1
+   ========================================================= */
+.home .page {
+  max-width: none;
+  width: calc(var(--home-width) + var(--home-left));
+  margin: 0;
+  padding: var(--home-top) 0 48px var(--home-left);
+}
+
+body.home {
+  font-size: var(--home-text-size);
+}
+
+.home h2 {
+  font-size: var(--home-text-size);
+}
+
+.home h1 {
+  font-family: var(--home-font);
+  font-size: var(--home-name-size);
+  font-weight: var(--home-name-weight);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.home-nav {
+  margin-top: 11px;
+  white-space: pre;                 /* keep the tab characters between links */
+  tab-size: var(--home-nav-tab);
+  -moz-tab-size: var(--home-nav-tab);
+}
+
+.home .link {
+  padding: 0;
+  color: var(--heading-color);
+  font-family: var(--home-font);
+  font-size: var(--home-nav-size);
+  font-weight: var(--home-nav-weight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color var(--bar-fade) ease, color var(--bar-fade) ease;
+}
+
+.home .link:hover,
+.home .link:focus-visible {
+  background-color: var(--heading-color);
+  color: var(--background);
+  outline: none;
+}
+
+.home .bio {
+  margin-top: 25px;
+  font-size: var(--home-bio-size);
+  line-height: 1.21;
+}
+
+.home .bio p {
+  margin: 0 0 1.21em;   /* one blank line between paragraphs, like the slide */
+}
+
+.home .bio a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.home .bio a:hover {
+  color: var(--heading-color);
+}
+
+.home .bio p:last-child {
+  margin-bottom: 0;
+}
+
+.home .building h2 {
+  margin-top: 32px;
+}
+
+.home .done h2 {
+  margin-top: 25px;     /* one blank line above "past stuff…" */
+}
+
+/* Narrow screens: pull the text in from the edge */
+@media (max-width: 700px) {
+  .home .page {
+    width: auto;
+    padding: 32px 16px 48px;
+  }
+
+  :root {
+    --home-name-size: 28px;
+    --home-nav-size: 18px;
+    --home-nav-tab: 24px;
+    --home-bio-size: 15px;
+    --home-text-size: 15px;
   }
 }
 

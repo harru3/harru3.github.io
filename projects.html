@@ -5,22 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects · Harry X. Yu</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=17">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
     setTimeout(() => document.documentElement.classList.add('ready'), 2000);
   </script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
+  <script src="models.js?v=1" defer></script>
 </head>
 <body>
-  <div class="page">
-    <main class="main">
-      <h1>Projects</h1>
-      <p class="tagline">Coming soon.</p>
-      <p><a href="index.html">← Back home</a></p>
-    </main>
+  <div class="page projects-page">
+
+    <h1 class="page-title">projects</h1>
+
+    <!-- PROJECT: RABBITZERO -->
+    <section class="project">
+      <h2 class="project-title">rabbitZero</h2>
+      <div class="project-row rabbit">
+        <!-- 3D view: shows models/rabbitzero.glb once it exists, otherwise a link to Onshape -->
+        <div class="media model"
+             data-model="models/rabbitzero.glb"
+             data-onshape="https://cad.onshape.com/documents/655c18bdcb6503c3267bc4d7/w/780b788977c702eb232be6b6/e/c5676fa68a5388ff8eeac82c">
+        </div>
+        <ul class="specs">
+          <li>6 dof</li>
+          <li>1kg+ payload</li>
+          <li>45cm reach envelope</li>
+          <li>FOC control</li>
+          <li>RS485 serial</li>
+          <li>&lt;$400, fully 3dp-ed</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="wip">WIP, more otw…</p>
+
+    <!-- PROJECT: DIFFERENTIAL SWERVE -->
+    <section class="project">
+      <h2 class="project-title right">differential swerve</h2>
+      <div class="project-row pair">
+        <img class="media gif" src="images/swerve.gif" alt="Differential swerve drive being driven with a controller" loading="lazy">
+        <div class="media model"
+             data-model="models/swerve.glb"
+             data-onshape="https://cad.onshape.com/documents/e89bd9e2708e9aa3231597a3/w/33a491f01641b866d8c23332/e/6d77119c561ff199576bff7f">
+        </div>
+      </div>
+    </section>
+
+    <p class="back"><a href="index.html">← back home</a></p>
+
   </div>
 </body>
 </html>

@@ -5,69 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>harryYu</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=19">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
     setTimeout(() => document.documentElement.classList.add('ready'), 2000);
   </script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="background.js?v=7" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="background.js?v=8" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
-<body>
-  <!-- TOP BAR: LINKS TO SUBPAGES -->
-  <nav class="nav">
-    <a class="link link-projects" href="projects.html">projects</a>
-    <a class="link link-notes" href="notes.html">notes</a>
-    <a class="link link-favorites" href="favorites.html">favorites</a>
-  </nav>
-
+<body class="home">
   <div class="page">
 
-    <!-- EDIT YOUR NAME + TAGLINE HERE -->
-    <header class="intro">
-      <h1>Harry Yu</h1>
-      <p class="tagline">MechE 1st yr @ Georgia Tech. I build robots and rocket landers.</p>
-    </header>
+    <!-- EDIT YOUR NAME HERE -->
+    <h1>harry Yu</h1>
+
+    <!-- LINKS TO SUBPAGES (the gaps between them are real tab characters, like on the slide) -->
+    <nav class="home-nav"><a class="link" href="projects.html">projects</a>		<a class="link" href="notes.html">notes</a>		<a class="link" href="favorites.html">favorites</a></nav>
+
+    <!-- EDIT YOUR BIO + CONTACT HERE -->
+    <section class="bio">
+      <p>im a freshman at Georgia Tech working on various robotics and aerospace projects. mostly hardware stuff with a bit of autonomy.</p>
+      <p>you can reach me at <a href="mailto:harryyu755@gmail.com">harryyu755@gmail.com</a> or harru3 on discord</p>
+    </section>
 
     <!-- EDIT "CURRENTLY BUILDING" HERE (one <li> per bullet) -->
     <section class="building">
-      <h2>Currently building…</h2>
+      <h2>currently…</h2>
       <ul>
-        <li>Main throttle valve and remote fueling systems for (hopefully) the world’s first hybrid rocket lander (paraffin/N2O)</li>
-        <li>Thrust vectoring gimbal for a 2500N liquid lander (Jet-A/LOX)</li>
-        <li>Rabbit0, a 6 dof robotic arm with 1kg payload, 0.1mm repeatability, all 3dp-able, for &lt;$400</li>
-        <li>Drone sensor jammers</li>
+        <li>structures lead for Georgia Tech Propulsive Landers
+          <ul>
+            <li>performing humankind’s first hybrid fueled VTOL + competing in the CPLC</li>
+            <li>making the thrust vectoring gimbal, custom actuators, main throttle valves, and frame mountings</li>
+          </ul>
+        </li>
+        <li>rabbitZero, 1kg payload 6-dof robotic arm
+          <ul>
+            <li>building the hardware, electrical, and autonomy stack from scratch</li>
+          </ul>
+        </li>
       </ul>
     </section>
 
-    <!-- EDIT "STUFF I'VE DONE" HERE -->
+    <!-- EDIT "PAST STUFF" HERE -->
     <section class="done">
-      <h2>Stuff I’ve done:</h2>
+      <h2>past stuff…</h2>
       <ul>
-        <li>Founded a robotics team and won 2 consecutive First Tech Challenge World Premier Championships @ Carolinas
+        <li>founded a robotics team at 16 and won 2x World Premier Championships
           <ul>
-            <li><em>The Double Quarter Pounders #23928</em></li>
+            <li>The Double Quarter Pounders #23928</li>
           </ul>
         </li>
-        <li>Intern @ GMU Control, Intelligent Autonomy and Optimization (CIAO) Lab
+        <li>drone research @ GMU CIAO Lab
           <ul>
-            <li>developed energy efficient flapping wing drones</li>
-            <li>served as organizer for Airborne Robotics Cup (ARCup) the following year</li>
+            <li>energy efficient flapping wing drones</li>
           </ul>
         </li>
-        <li>Intern @ GMU RobotiXX Lab
+        <li>ML research @ GMU RobotiXX Lab
           <ul>
-            <li>trained ML models to perform vertically challenging <span class="nowrap">off-road</span> navigation</li>
+            <li>vertically challenging <span class="nowrap">off-road</span> navigation</li>
           </ul>
         </li>
-        <li>Founded the Small Things Matter Virginia branch
-          <ul>
-            <li>Served 500+ meals through weekly deliveries to homeless shelters and churches</li>
-          </ul>
-        </li>
-        <li>8x State Medalist for Virginia Science Olympiad Div C</li>
+        <li>won 8x state medals in Virginia Science Olympiad Division C</li>
       </ul>
     </section>
 

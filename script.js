@@ -30,7 +30,7 @@ document.querySelectorAll('li').forEach(li => {
 // (anything inside a project card or misc box is swapped for the box itself,
 //  so each card floats up as one piece)
 const lines = [...new Set([...document.querySelectorAll(
-  'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link, .media'
+  'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link, .media, .reload'
 )].map(el => el.closest('.card, .misc-box') || el))]
   .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 

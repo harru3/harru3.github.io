@@ -11,8 +11,20 @@ const LIFT_SCALE = 0.015;    // and how much it grows (0.015 = 1.5%)
 
 // springs: stiffness = how hard it pulls, damping = 1 means no wobble, lower wobbles more
 const DRAG_SPRING = { stiffness: 520, damping: 0.9 };   // following the cursor
-const SHUFFLE_SPRING = { stiffness: 90, damping: 0.78 }; // gliding to new spots
-const LIFT_SPRING = { stiffness: 420, damping: 0.72 };  // rising / settling
+const RISE_SPRING = { stiffness: 90, damping: 0.78 };   // rising in when the page opens
+const LIFT_SPRING = { stiffness: 420, damping: 0.72 };  // picking up / setting down
+
+// the glide to new spots on reload: speeds up hard, cruises, then brakes gently
+// so it stops right on the spot (no overshoot, no bounce back)
+const GLIDE_ACCEL = 0.12;    // share of the trip spent speeding up (small = punchy start)
+const GLIDE_BRAKE = 0.5;     // share of the trip spent slowing down (big = soft landing)
+const GLIDE_MS = { min: 550, max: 1100, perPx: 0.7 };   // trip time grows with distance
+
+// shadow: resting matches the slide (black 50%, 1.5px down, 3px blur), grows when picked up
+const SHADOW_REST = { y: 1.5, blur: 3, alpha: 0.5 };
+const SHADOW_LIFT = { y: 16, blur: 28, alpha: 0.28 };
+
+const FOCUS_BLUR_PX = 2.5;   // how blurry everything else gets while a note is in focus
 
 // the reload button, drawn dot by dot like a Doto letter
 // (Doto: 1-dot strokes on a square grid, corners cut by one dot)
@@ -64,7 +76,8 @@ const notes = [...board.querySelectorAll('.note')].map(el => ({
   x: 0, y: 0, vx: 0, vy: 0,       // where it is now, and how fast it's moving
   tx: 0, ty: 0,                    // where it's heading
   lift: 0, liftV: 0, liftT: 0,     // 0 = resting, 1 = picked up
-  spring: SHUFFLE_SPRING,
+  spring: RISE_SPRING,
+  glide: null,                     // a reload trip in progress
 }));
 
 let topZ = notes.length;
@@ -143,6 +156,27 @@ function scatter() {
 }
 
 // --- motion ---
+// trapezoid speed profile: ramp up over GLIDE_ACCEL, cruise, ramp down over GLIDE_BRAKE.
+// returns [share of the distance covered, speed as a multiple of the average speed]
+function glideCurve(t) {
+  const a = GLIDE_ACCEL, d = GLIDE_BRAKE, top = 1 / (1 - a / 2 - d / 2);
+  if (t <= 0) return [0, 0];
+  if (t >= 1) return [1, 0];
+  if (t < a) return [top * t * t / (2 * a), top * t / a];
+  if (t <= 1 - d) return [top * (a / 2 + t - a), top];
+  const r = 1 - t;
+  return [1 - top * r * r / (2 * d), top * r / d];
+}
+
+function startGlide(n, now) {
+  const dist = Math.hypot(n.tx - n.x, n.ty - n.y);
+  if (dist < 0.5) { n.glide = null; return; }
+  n.glide = {
+    x0: n.x, y0: n.y, t0: now,
+    dur: Math.min(Math.max(GLIDE_MS.min + dist * GLIDE_MS.perPx, GLIDE_MS.min), GLIDE_MS.max),
+  };
+}
+
 function stepSpring(pos, vel, target, spring, dt) {
   const k = spring.stiffness;
   const c = 2 * Math.sqrt(k) * spring.damping;
@@ -158,8 +192,9 @@ function render(n) {
   n.el.style.transform =
     `translate3d(${n.x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${(1 + l * LIFT_SCALE).toFixed(4)})`;
   // shadow grows with the lift
-  n.el.style.boxShadow =
-    `0 ${(7.5 + l * 16).toFixed(2)}px ${(12 + l * 26).toFixed(2)}px rgba(89, 89, 89, ${(0.5 - l * 0.12).toFixed(3)})`;
+  const mix = (a, b) => (a + (b - a) * l).toFixed(2);
+  n.el.style.boxShadow = `0 ${mix(SHADOW_REST.y, SHADOW_LIFT.y)}px ` +
+    `${mix(SHADOW_REST.blur, SHADOW_LIFT.blur)}px rgba(0, 0, 0, ${mix(SHADOW_REST.alpha, SHADOW_LIFT.alpha)})`;
 }
 
 function tick(now) {
@@ -169,12 +204,24 @@ function tick(now) {
   for (const n of notes) {
     // a few small steps per frame keeps stiff springs steady
     const steps = 4, h = dt / steps;
+    if (n.glide) {
+      // reload trip: position comes straight from the speed profile
+      const g = n.glide, t = (now - g.t0) / g.dur;
+      const [p, v] = glideCurve(t);
+      n.x = g.x0 + (n.tx - g.x0) * p;
+      n.y = g.y0 + (n.ty - g.y0) * p;
+      n.vx = (n.tx - g.x0) * v / g.dur * 1000;   // kept so a grab mid-trip hands off smoothly
+      n.vy = (n.ty - g.y0) * v / g.dur * 1000;
+      if (t >= 1) n.glide = null;
+    }
     for (let s = 0; s < steps; s++) {
-      [n.x, n.vx] = stepSpring(n.x, n.vx, n.tx, n.spring, h);
-      [n.y, n.vy] = stepSpring(n.y, n.vy, n.ty, n.spring, h);
+      if (!n.glide) {
+        [n.x, n.vx] = stepSpring(n.x, n.vx, n.tx, n.spring, h);
+        [n.y, n.vy] = stepSpring(n.y, n.vy, n.ty, n.spring, h);
+      }
       [n.lift, n.liftV] = stepSpring(n.lift, n.liftV, n.liftT, LIFT_SPRING, h);
     }
-    const still =
+    const still = !n.glide &&
       Math.abs(n.tx - n.x) < 0.05 && Math.abs(n.ty - n.y) < 0.05 && Math.abs(n.vx) < 0.5 &&
       Math.abs(n.vy) < 0.5 && Math.abs(n.liftT - n.lift) < 0.001 && Math.abs(n.liftV) < 0.01;
     if (still) {
@@ -197,10 +244,36 @@ function wake() {
 
 function snapAll() {
   notes.forEach(n => {
-    n.x = n.tx; n.y = n.ty; n.vx = n.vy = 0;
+    n.x = n.tx; n.y = n.ty; n.vx = n.vy = 0; n.glide = null;
     render(n);
   });
 }
+
+// --- focus: clicking a note blurs everything behind it ---
+const veil = document.createElement('div');
+veil.className = 'focus-veil';
+veil.style.setProperty('--focus-blur', FOCUS_BLUR_PX + 'px');
+document.body.appendChild(veil);
+let focused = null;
+
+function focusNote(n) {
+  if (focused && focused !== n) focused.el.classList.remove('focused');
+  focused = n;
+  veil.style.zIndex = ++topZ;       // over every other note...
+  n.el.style.zIndex = ++topZ;       // ...and under this one
+  n.el.classList.add('focused');
+  veil.classList.add('on');
+}
+
+function unfocus() {
+  if (!focused) return;
+  focused.el.classList.remove('focused');
+  focused = null;
+  veil.classList.remove('on');
+}
+
+veil.addEventListener('pointerdown', unfocus);
+addEventListener('keydown', e => { if (e.key === 'Escape') unfocus(); });
 
 // --- dragging ---
 let held = null, grabX = 0, grabY = 0, pointerX = 0, pointerY = 0;
@@ -219,7 +292,9 @@ notes.forEach(n => {
     held = n;
     n.el.setPointerCapture(e.pointerId);
     n.el.classList.add('held');
-    n.el.style.zIndex = ++topZ;   // clicking brings it to the top
+    focusNote(n);                 // clicking brings it to the top and blurs the rest
+    n.glide = null;               // grabbed mid-trip: take over from where it is
+    n.tx = n.x; n.ty = n.y;
     n.spring = DRAG_SPRING;
     n.liftT = 1;
     const r = board.getBoundingClientRect();
@@ -255,9 +330,10 @@ reloadButton.addEventListener('click', () => {
   reloadButton.classList.remove('spin');
   void reloadButton.offsetWidth;          // restart the ripple
   reloadButton.classList.add('spin');
-  notes.forEach(n => { n.spring = SHUFFLE_SPRING; });
+  unfocus();
   scatter();
   if (reduceMotion) snapAll();
+  else { const now = performance.now(); notes.forEach(n => startGlide(n, now)); }
   wake();
 });
 
@@ -267,8 +343,10 @@ addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     if (Math.abs(board.clientWidth - boardW) < 2) return;
-    notes.forEach(n => { n.spring = SHUFFLE_SPRING; });
+    unfocus();
     scatter();
+    const now = performance.now();
+    notes.forEach(n => startGlide(n, now));
     wake();
   }, 200);
 });

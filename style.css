@@ -490,7 +490,7 @@ ul ul {
   padding: 9px 11px 10px;
   background: var(--background);
   border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
+  box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.5);   /* the slide's shadow (notes.js animates it) */
   font-size: var(--note-text-size);
   line-height: 1.15;
   cursor: grab;
@@ -508,6 +508,23 @@ ul ul {
 
 .note.held {
   cursor: grabbing;
+}
+
+/* clicking a note blurs the page behind it; click anywhere else (or Esc) to clear */
+.focus-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(var(--focus-blur, 2.5px));
+  backdrop-filter: blur(var(--focus-blur, 2.5px));
+  transition: opacity 280ms ease;
+}
+
+.focus-veil.on {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .note .para.gap {

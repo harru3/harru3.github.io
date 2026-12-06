@@ -16,9 +16,11 @@ const LIFT_SPRING = { stiffness: 420, damping: 0.72 };  // picking up / setting 
 
 // the glide to new spots on reload: speeds up hard, cruises, then brakes gently
 // so it stops right on the spot (no overshoot, no bounce back)
-const GLIDE_ACCEL = 0.12;    // share of the trip spent speeding up (small = punchy start)
-const GLIDE_BRAKE = 0.5;     // share of the trip spent slowing down (big = soft landing)
-const GLIDE_MS = { min: 550, max: 1100, perPx: 0.7 };   // trip time grows with distance
+const GLIDE_ACCEL = 0.03;    // share of the trip spent speeding up (small = punchy start)
+const GLIDE_BRAKE = 0.7;     // share of the trip spent slowing down (big = soft landing)
+const GLIDE_SOFT = 2.5;      // how the brakes come on: 1 = steady, higher = drops speed early
+                             // then creeps the last bit in (more damped)
+const GLIDE_MS = { min: 420, max: 850, perPx: 0.4 };    // trip time grows with distance
 
 // shadow: resting matches the slide (black 50%, 1.5px down, 3px blur), grows when picked up
 const SHADOW_REST = { y: 1.5, blur: 3, alpha: 0.5 };
@@ -156,16 +158,18 @@ function scatter() {
 }
 
 // --- motion ---
-// trapezoid speed profile: ramp up over GLIDE_ACCEL, cruise, ramp down over GLIDE_BRAKE.
+// speed profile: ramp up over GLIDE_ACCEL, cruise, then brake over GLIDE_BRAKE with
+// speed = top * (time left / brake time)^GLIDE_SOFT, which lands at exactly zero speed.
 // returns [share of the distance covered, speed as a multiple of the average speed]
 function glideCurve(t) {
-  const a = GLIDE_ACCEL, d = GLIDE_BRAKE, top = 1 / (1 - a / 2 - d / 2);
+  const a = GLIDE_ACCEL, d = GLIDE_BRAKE, k = GLIDE_SOFT;
+  const top = 1 / (1 - a / 2 - d + d / (k + 1));
   if (t <= 0) return [0, 0];
   if (t >= 1) return [1, 0];
   if (t < a) return [top * t * t / (2 * a), top * t / a];
   if (t <= 1 - d) return [top * (a / 2 + t - a), top];
-  const r = 1 - t;
-  return [1 - top * r * r / (2 * d), top * r / d];
+  const q = (1 - t) / d;
+  return [1 - top * d / (k + 1) * Math.pow(q, k + 1), top * Math.pow(q, k)];
 }
 
 function startGlide(n, now) {

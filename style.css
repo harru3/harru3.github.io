@@ -238,19 +238,20 @@ ul ul {
 .rabbit .media.bottom { aspect-ratio: 187 / 194; }
 
 /* differential swerve: gif on the left; render, video and photo on the right */
-.swerve .card-media { grid-template-columns: 332fr 465fr; gap: 0 23px; }
+.swerve .card-media { grid-template-columns: 332fr 469fr; gap: 0 19px; }
+.swerve .side { gap: 0; }
 .swerve .media.main { aspect-ratio: 332 / 419; }
-.swerve .media.render { width: 95.7%; aspect-ratio: 445 / 189; }
+.swerve .media.render { width: 94.9%; aspect-ratio: 445 / 189; }
 
 .swerve .bottom-row {
   display: grid;
-  grid-template-columns: 162fr 267fr;
-  gap: 16px;
-  width: 95.7%;
+  grid-template-columns: 149fr 292fr;
+  gap: 12px;
+  width: 96.6%;
 }
 
-.swerve .media.video { aspect-ratio: 162 / 208; }
-.swerve .media.photo { aspect-ratio: 267 / 208; }
+.swerve .media.video { aspect-ratio: 149 / 227; }
+.swerve .media.photo { aspect-ratio: 292 / 227; }
 
 /* the music video sits in the dark "video" box (it's a tall phone video,
    so it's letterboxed; change contain to cover to fill the box instead) */
@@ -341,6 +342,8 @@ ul ul {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+
+  .swerve .side { gap: 16px; }
 
   .rabbit .side,
   .swerve .media.render,

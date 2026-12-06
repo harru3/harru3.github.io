@@ -253,10 +253,10 @@ ul ul {
 .swerve .media.video { aspect-ratio: 149 / 227; }
 .swerve .media.photo { aspect-ratio: 292 / 227; }
 
-/* the music video sits in the dark "video" box (it's a tall phone video,
-   so it's letterboxed; change contain to cover to fill the box instead) */
+/* the music video fills its box (trims a little off the top and bottom;
+   change cover to contain to show the whole frame with gray bars instead) */
 .card .media.video {
-  object-fit: contain;
+  object-fit: cover;
   background: var(--video-bg);
 }
 

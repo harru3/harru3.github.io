@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
@@ -16,48 +16,85 @@
   </script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js?v=3" defer></script>
-  <script src="models.js?v=1" defer></script>
 </head>
-<body>
-  <div class="page projects-page">
+<body class="projects">
+  <div class="page">
 
     <h1 class="page-title">projects</h1>
 
-    <!-- PROJECT: RABBITZERO -->
-    <section class="project">
-      <h2 class="project-title">rabbitZero</h2>
-      <div class="project-row rabbit">
-        <!-- 3D view: shows models/rabbitzero.glb once it exists, otherwise a link to Onshape -->
-        <div class="media model"
-             data-model="models/rabbitzero.glb"
-             data-onshape="https://cad.onshape.com/documents/655c18bdcb6503c3267bc4d7/w/780b788977c702eb232be6b6/e/c5676fa68a5388ff8eeac82c">
+    <!-- CARD: RABBITZERO -->
+    <section class="card rabbit">
+      <h2 class="card-title">rabbitZero <em>(WIP)</em></h2>
+      <div class="card-media">
+        <img class="media main" src="images/rabbit-render.jpg" alt="rabbitZero arm render">
+        <div class="side">
+          <img class="media" src="images/rabbit-photo-1.jpg" alt="rabbitZero build photo">
+          <img class="media" src="images/rabbit-photo-2.jpg" alt="rabbitZero build photo">
         </div>
-        <ul class="specs">
-          <li>6 dof</li>
-          <li>1kg+ payload</li>
-          <li>45cm reach envelope</li>
-          <li>FOC control</li>
-          <li>RS485 serial</li>
-          <li>&lt;$400, fully 3dp-ed</li>
-        </ul>
+      </div>
+      <div class="card-text">
+        <div class="about">
+          <p>building an autonomous 6-dof manipulator entirely from scratch, including hardware, electrical, firmware, and autonomy stack.</p>
+          <p>tbh i forgot why i started this but its kind of cool and too late to back out since ive invested way too much.</p>
+          <p class="tight">planning to do lots of cool shit with this thing. stay tuned.</p>
+          <ul>
+            <li>natural language interface</li>
+            <li>7-dof cartesian hand for in-hand manipulation</li>
+          </ul>
+        </div>
+        <div class="specs">
+          <p class="tight">specs</p>
+          <ul>
+            <li>6 dof</li>
+            <li>1kg+ payload</li>
+            <li>450mm reach envelope</li>
+            <li>FOC control</li>
+            <li>RS485 serial</li>
+            <li>&lt;$400, fully 3dp-ed</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <p class="wip">WIP, more otw…</p>
-
-    <!-- PROJECT: DIFFERENTIAL SWERVE -->
-    <section class="project">
-      <h2 class="project-title right">differential swerve</h2>
-      <div class="project-row pair">
-        <img class="media gif" src="images/swerve.gif" alt="Differential swerve drive being driven with a controller" loading="lazy">
-        <div class="media model"
-             data-model="models/swerve.glb"
-             data-onshape="https://cad.onshape.com/documents/e89bd9e2708e9aa3231597a3/w/33a491f01641b866d8c23332/e/6d77119c561ff199576bff7f">
+    <!-- CARD: DIFFERENTIAL SWERVE -->
+    <section class="card swerve">
+      <h2 class="card-title">differential swerve</h2>
+      <div class="card-media">
+        <img class="media main" src="images/swerve.gif" alt="Differential swerve drive being driven with a controller">
+        <div class="side">
+          <img class="media" src="images/swerve-render.jpg" alt="Differential swerve render">
+          <div class="bottom-row">
+            <!-- the swerve playing music: loads only its first frame until someone presses play -->
+            <video class="media video" src="videos/swerve-music.mp4" poster="videos/swerve-music.jpg" controls preload="metadata" playsinline></video>
+            <img class="media" src="images/swerve-photo.jpg" alt="Differential swerve photo">
+          </div>
+        </div>
+      </div>
+      <div class="card-text">
+        <div class="about">
+          <p>2 pod differential swerve</p>
+          <p>i built this after my last FTC robotics season ended and i wanted to try building really complex. i also used really old crusty spare parts.</p>
+          <p>motors are mounted horizontally and a bevel + spur geartrain converts the 1150rpm down to optimal torque to the pods</p>
         </div>
       </div>
     </section>
 
-    <p class="back"><a href="index.html">← back home</a></p>
+    <!-- CARD: CUSTOM MOUSE -->
+    <section class="card mouse">
+      <h2 class="card-title">custom mouse</h2>
+      <div class="card-media">
+        <img class="media" src="images/mouse-1.jpg" alt="Custom mouse">
+        <img class="media" src="images/mouse-2.jpg" alt="Custom mouse internals">
+      </div>
+      <div class="card-text">
+        <div class="about">
+          <p>fully functioning custom mouse. uses a pwm3389 sensor i got off aliexpress and esp32s3 for the usb communication. buttons are ripped off of cheap amazon mice.</p>
+          <p>this was my first project!</p>
+          <p>the idea of this was to keep the mouse as small as possible and within the grip of only the thumb and middle fingers to optimize acceleration and precision.</p>
+          <p>it (kinda?) worked well. i would get better than average performance for the first 15 minutes before my hand started cramping.</p>
+        </div>
+      </div>
+    </section>
 
   </div>
 </body>

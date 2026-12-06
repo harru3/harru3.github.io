@@ -148,7 +148,8 @@ ul ul {
   padding: var(--home-top) 20px 80px var(--home-left);
 }
 
-.projects .page-title {
+.projects .page-title,
+.notes-page .page-title {
   margin-bottom: 30px;
   font-family: var(--home-font);
   font-size: var(--home-name-size);
@@ -160,7 +161,8 @@ ul ul {
 }
 
 /* "< back" in the top-right corner, level with the title */
-.projects .back {
+.projects .back,
+.notes-page .back {
   position: absolute;
   top: var(--home-top);
   right: var(--home-left);
@@ -168,7 +170,8 @@ ul ul {
   line-height: 1.2;
 }
 
-.projects .back a {
+.projects .back a,
+.notes-page .back a {
   color: var(--heading-color);
   font-family: var(--home-font);
   font-size: var(--back-size);
@@ -178,7 +181,9 @@ ul ul {
 }
 
 .projects .back a:hover,
-.projects .back a:focus-visible {
+.projects .back a:focus-visible,
+.notes-page .back a:hover,
+.notes-page .back a:focus-visible {
   background-color: var(--heading-color);
   color: var(--background);
   outline: none;
@@ -362,6 +367,122 @@ ul ul {
 
   .card-text {
     margin-top: 8px;
+  }
+}
+
+/* =========================================================
+   NOTES PAGE — scattered, draggable notes (motion is in notes.js)
+   ========================================================= */
+.notes-page {
+  --dot-pitch: 3.4px;         /* reload button dot spacing (same as the 34px title's dots) */
+  --note-text-size: 14px;
+}
+
+.notes-page .page {
+  max-width: none;
+  margin: 0;
+  padding: var(--home-top) var(--home-left) 80px;
+}
+
+.notes-page .page-title {
+  margin-bottom: 0;
+}
+
+/* dot-matrix reload button under the title */
+.reload {
+  display: block;
+  margin: 12px 0 0 6px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--heading-color);
+  cursor: pointer;
+  transition: background-color var(--bar-fade) ease, color var(--bar-fade) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reload svg {
+  display: block;
+  width: calc(var(--cols, 7) * var(--dot-pitch));
+  height: calc(var(--rows, 9) * var(--dot-pitch));
+  overflow: visible;
+}
+
+.reload circle {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reload:hover,
+.reload:focus-visible {
+  background-color: var(--heading-color);
+  color: var(--background);
+  outline: none;
+}
+
+/* on click the dots ripple from the tail round to the arrowhead */
+.reload.spin circle {
+  animation: dot-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 22ms);
+}
+
+@keyframes dot-ripple {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.2); }
+  100% { transform: scale(1); }
+}
+
+/* the board the notes are scattered over */
+.board {
+  position: relative;
+  margin-top: 28px;
+}
+
+.note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 9px 11px 10px;
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  font-size: var(--note-text-size);
+  line-height: 1.15;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;       /* lets a finger drag the note instead of scrolling */
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.board.shown .note {
+  opacity: 1;
+}
+
+.note.held {
+  cursor: grabbing;
+}
+
+.note .para.gap {
+  margin-top: 1.15em;       /* a blank line, like the slide */
+}
+
+@media (max-width: 700px) {
+  .notes-page .page {
+    padding: 32px 16px 48px;
+  }
+
+  .notes-page .back {
+    top: 32px;
+    right: 16px;
+  }
+
+  .notes-page {
+    --dot-pitch: 2.8px;     /* matches the smaller title on phones */
+    --note-text-size: 13px;
   }
 }
 

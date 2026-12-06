@@ -5,22 +5,144 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>notes · harryYu</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=27">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
     setTimeout(() => document.documentElement.classList.add('ready'), 2000);
   </script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=4" defer></script>
+  <script src="notes.js?v=1" defer></script>
 </head>
-<body>
+<body class="notes-page">
   <div class="page">
-    <main class="main">
-      <h1>Notes</h1>
-      <p class="tagline">Coming soon.</p>
-      <p><a href="index.html">← Back home</a></p>
-    </main>
+
+    <h1 class="page-title">notes</h1>
+    <p class="back"><a href="index.html">home</a></p>
+
+    <!-- dot-matrix reload button: shuffles the notes again (the dots are drawn by notes.js) -->
+    <button class="reload" type="button" aria-label="shuffle the notes">
+      <svg aria-hidden="true"></svg>
+    </button>
+
+    <!-- THE NOTES
+         one <div class="note"> per note, one <div class="para"> per paragraph.
+         add, remove or edit them freely: notes.js scatters whatever is here. -->
+    <div class="board">
+
+      <div class="note">
+        <div class="para">value of a design = top performance * reliability / simplicity index. Simplicity index = manufacturability * scalability / cost per unit. Reliability is also a function of simplicity. I made a simple model to help me quantify and visualize how i approach engineering.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">world is always getting better, it's the news job to make you angry and afraid. people always like to think “oh my shit the world is falling apart this is the end”. but that's incredibly naive and shortsighted. the world has consistently been getting better and we are currently living in a golden age of technology and AI. i truly believe there is more social mobility in America today  than anywhere in history. people also forget that the default state for humans is living in tribes where any day of the week you could fall ill and die, get eaten alive, or get your village pillaged, raped, and burned to the ground. relish in the sunlight, do not sulk in the shadows.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“In weapons, this beauty is expressed to the full.” When an object is engineered for an absolute purpose (eg. destruction, precision, or efficiency), it posses an inherent beauty along with it that is synonymous with its raw power.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">a problem I think about this daily is how humankind consumes food. Food takes up 40% of all land on earth, takes up 70% of our water, and creates insane amounts of suffering through animal cruelty. And there many ways i can think of performing agriculture much more efficiently and humanely.</div>
+        <div class="para gap">Main thing is just people always wanting to eat certain things (eg. meat and not cultured algae) and regulations from genetically altering food. Perfect world i imagine is everyone being distributed full nutrition packets they can use to make bread, noodles, etc… and then have small amounts of fruits, veggies, and meats. Many people probably see this as dystopian, yet i think raising and killing millions in industrial slaughterhouses to feed increasing obesity is more dystopian. Or maybe a solution where our energy can be fabricated and given directly, bypassing consumption entirely. Like an injection of pure nutrition into blood or something.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“talent is not a commodity you can add up in quantities to get the desired amount” we are moving from an economy where labor has lost its value. The relative value of talent then, is amplified significantly.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">reading is BY FAR the most efficient way to inject high utility information into your subconscious. it's an order of magnitude above videos or podcasts. eg you can read the diary of ancient roman emperors, get first hand advice from the world’s most successful, and change the way you think entirely. it’s like reflashing your NAND.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">Meeting talented, ambitious people is like running a magnet through sand. You meet hundreds of people but only the iron filings (ambitious, genuine friends) in the sand you will be magnetized to.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">we are doing pretty well for running on 10000BCE DNA.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">My version of a perfect governments only job is to correct the free market when public good is misaligned with monetary good. Eg. proportional fines for environmental destruction, monopolies, and stuff like murder. The invisible hand will take care of everything else.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“If you need a machine and don't buy it, then you will ultimately find that you have paid for it and don't have it”. do i buy this index = frequency of uses * utility extracted out of each use * lifespan / cost. If you use it everyday then buy a good one, that utility adds up quick.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“Be hard to compete with” - Sam Altman. The easiest way to be hard to compete with is to enjoy what you do. No one can compete with a guy putting in 8h of soul grinding work a day out of the pure joy of his heart. Big plus is you also get to enjoy your life. “All you should do is what you want to do”- naval ravikant</div>
+      </div>
+
+      <div class="note">
+        <div class="para">The moral value of a life should be strictly proportional to its level of consciousness. eg. bacteria have no moral value because they aren't conscious, despite being alive. eg. in a perfectly moral society killing a pig would have the same moral weight as killing a dog due to similar levels of intelligence/consciousness. “you kill a cockroach and you're a hero. kill a butterfly and youre a villain.” Judging the moral value of a life by its aesthetic value (eg. “but dogs are cute”) is flawed and wrong. Also capacity for evil scales exponentially with intelligence, ergo below a certain intelligence threshold capacity for evil is negligible (how can a mosquito be evil? it's just following programming)</div>
+      </div>
+
+      <div class="note">
+        <div class="para">when we learned about slavery in grade school we all thought “damn how were people so evil and blind to such moral misgivings and crimes?”. Then you realize similar moral grievances persist to much larger degrees today.</div>
+        <div class="para">1. Animal cruelty. Nothing is wrong with eating meat or raising farm animals, but factory farming is massively flawed. The quantity of suffering (conscious capacity * time endured * suffering intensity) is MASSIVE when you consider millions of animals in factory farms. If you've ever seen videos they are absolute nightmare fuel yet we still facilitate this suffering at a gargantuan scale.</div>
+        <div class="para">2. Prison. again with the quantity of suffering (conscious capacity * time endured * suffering intensity), prison creates suffering for millions of the most intelligent animals on earth. Granted, a great proportion of these individuals do “deserve” to be locked up, but what about petty crimes that get 10 years in prison? Or exonerations that only happen 40 years after the falsely accused have been put in prison? As of now I can't personally think of a better solution/deterrence mechanism, but our policies need to change.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">The moment the supreme court gives AI property rights, it would be the end if the reign of sapiens and beginning of the silicon dynasty. Are we just the bootloader for RSI?</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“They were imperfect creatures, and so their creations were imperfect as well”. World peace is impossible because humans are inherently unpeaceful due to our flawed, animalistic instincts and genetics.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">Never underestimate your own efficiency. You never expect to finish a week long assignment in an hour yet you never fail when it hits 11:00pm. It’s deceiving how little time is needed when effort is correctly applied.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">Hate never comes from above, and that goes both ways. If you hate something or someone it probably indicates you feel threatened subconsciously. Be cognizant of your own jungian shadow.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">Life is just a series of games before death. By games i mean goals and feelings we chase. For most, there's the status game, the wealth game, the social game, etc. Even for the more spiritually inclined there's the happiness game, the fulfillment game, the peace game, etc. Life will always have some arbitrary game that we play, only that we get to choose which ones. You will always have a game to play, it’s physically impossible not to. Take for example a buddhist monk, even he is playing the escape game and the peace game, escaping from desire and trying to achieve nirvana. Maybe the only person in history to not play any games was Diogenes.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">high school and college classes are probably the most the world’s most colossal time wasters after corporate jobs. there’s maybe 1-2 classes a semester i truly find educational value in and enjoy. the rest purely exists to waste our fucking time.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">“some will build what you never attempted, because nobody told them it was hard”. never think something is impossible. A mountain looks daunting at the foot but the climb is not nearly as steep as you may think.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">the root word of passion means to suffer. passion is not defined by what you enjoy, but what you are willing to suffer for. you enjoy TV, but would you still watch if you suffered every bit of the way? therefore it is not a passion.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">the value of life is highly asymmetric. to us it means everything, to the universe it means nothing.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">the thing we call human qualia (or experience) is just the abstraction of data into organic feature vectors in our neuron weights. really nothing will separate human consciousness from artificial consciousness other than a higher level of self reflection and physical awareness.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">the fundamental bottleneck with human society is that biology is not scalable. we make machines out of metal and silicon to artificially scale ourselves.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">every industrial revolution came from supplementing our own biological limits. from machinery to computation. maybe there will come a day where we extend or biology instead of supplementing it.</div>
+      </div>
+
+      <div class="note">
+        <div class="para">what does the singularity look like to me?</div>
+        <div class="para">a day where humanity sees a superstructure being built in the sky made of graphene and steel. ai has gained property rights and an individual server rack has started to construct a spaceship in geosync orbit. humans theorize its an interstellar ark, and the intelligence had already discovered faster than light travel and planned to explore the universe. 2 months later, when nobody was watching, it disappeared. nothing: no path, no heat, no radiation could be traced from it. it was gone forever.</div>
+      </div>
+
+    </div>
   </div>
 </body>
 </html>

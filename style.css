@@ -496,7 +496,8 @@ li.has-sublist > span.fade-up {
 
 h1.fade-up,
 h2.fade-up,
-p.fade-up {
+p.fade-up,
+.card.fade-up {
   display: block;
 }
 

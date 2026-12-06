@@ -27,9 +27,12 @@ document.querySelectorAll('li').forEach(li => {
 });
 
 // Every "line" on the page, top to bottom
-const lines = [...document.querySelectorAll(
+// (anything inside a project card is swapped for the card itself,
+//  so each card floats up as one piece)
+const lines = [...new Set([...document.querySelectorAll(
   'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link, .media'
-)].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+)].map(el => el.closest('.card') || el))]
+  .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 
 lines.forEach((el, i) => {
   el.classList.add('fade-up');

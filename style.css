@@ -468,7 +468,7 @@ ul ul {
 /* on click the dots ripple from the tail round to the arrowhead */
 .reload.spin circle {
   animation: dot-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i) * 10ms);
+  animation-delay: calc(var(--i) * 22ms);
 }
 
 @keyframes dot-ripple {
@@ -477,13 +477,10 @@ ul ul {
   100% { transform: scale(1); }
 }
 
-/* the board the notes are scattered over
-   (notes.js pulls it up level with the title so notes can sit beside the header,
-    so the board itself lets clicks through to the title, reload button and home link) */
+/* the board the notes are scattered over */
 .board {
   position: relative;
   margin-top: 28px;
-  pointer-events: none;
 }
 
 .note {
@@ -497,7 +494,6 @@ ul ul {
   font-size: var(--note-text-size);
   line-height: 1.15;
   cursor: grab;
-  pointer-events: auto;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;       /* lets a finger drag the note instead of scrolling */

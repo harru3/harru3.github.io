@@ -27,11 +27,11 @@ document.querySelectorAll('li').forEach(li => {
 });
 
 // Every "line" on the page, top to bottom
-// (anything inside a project card is swapped for the card itself,
+// (anything inside a project card or misc box is swapped for the box itself,
 //  so each card floats up as one piece)
 const lines = [...new Set([...document.querySelectorAll(
   'h1, .tagline, h2, p, li:not(.has-sublist), li.has-sublist > span, .link, .media'
-)].map(el => el.closest('.card') || el))]
+)].map(el => el.closest('.card, .misc-box') || el))]
   .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 
 lines.forEach((el, i) => {

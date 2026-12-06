@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=28">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
     setTimeout(() => document.documentElement.classList.add('ready'), 2000);
   </script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body class="projects">
   <div class="page">
@@ -35,9 +35,9 @@
       </div>
       <div class="card-text">
         <div class="about">
-          <p>building an autonomous 6-dof manipulator entirely from scratch, including hardware, electrical, firmware, and autonomy stack.</p>
-          <p>tbh i forgot why i started this but its kind of cool and too late to back out since ive invested way too much.</p>
-          <p class="tight">planning to do lots of cool shit with this thing. stay tuned.</p>
+          <p>building an autonomous 6-dof manipulator from scratch, including hardware, electrical, firmware, and autonomy stack.</p>
+          <p>tbh i forgot why i started this.</p>
+          <p class="tight">planning to do lots of cool shit with this thing, stay tuned.</p>
           <ul>
             <li>natural language interface</li>
             <li>7-dof cartesian hand for in-hand manipulation</li>
@@ -51,7 +51,7 @@
             <li>450mm reach envelope</li>
             <li>FOC control</li>
             <li>RS485 serial</li>
-            <li>&lt;$400, fully 3dp-ed</li>
+            <li>$400, fully 3dp-ed</li>
           </ul>
         </div>
       </div>
@@ -66,7 +66,10 @@
           <img class="media render" src="images/swerve-render.jpg" alt="Differential swerve render">
           <div class="bottom-row">
             <!-- the swerve playing music: loads only its first frame until someone presses play -->
-            <video class="media video" src="videos/swerve-music.mp4" poster="videos/swerve-music.jpg" controls preload="metadata" playsinline></video>
+            <figure class="video-box">
+              <video class="media video" src="videos/swerve-music.mp4" poster="videos/swerve-music.jpg" controls preload="metadata" playsinline></video>
+              <figcaption class="caption">playing aria math by c148 with the pod</figcaption>
+            </figure>
             <img class="media photo" src="images/swerve-photo.jpg" alt="Differential swerve photo">
           </div>
         </div>
@@ -74,8 +77,8 @@
       <div class="card-text">
         <div class="about">
           <p>2 pod differential swerve</p>
-          <p>i built this after my last FTC robotics season ended and i wanted to try building really complex. i also used really old crusty spare parts.</p>
-          <p>motors are mounted horizontally and a bevel + spur geartrain converts the 1150rpm down to optimal torque to the pods</p>
+          <p>i built this after my last FTC robotics season ended and i wanted to try building really complex. made with crusty spare parts.</p>
+          <p>motors are mounted horizontally and a bevel + spur geartrain converts the 1150rpm down to optimal torque to the pods. pods each have 2-dof for a combined 4-dof.</p>
         </div>
       </div>
     </section>

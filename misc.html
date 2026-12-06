@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>misc · harryYu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=28">
+  <script>
+    // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
+    document.documentElement.classList.add('js');
+    setTimeout(() => document.documentElement.classList.add('ready'), 2000);
+  </script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js?v=5" defer></script>
+</head>
+<body class="misc-page">
+  <div class="page">
+
+    <h1 class="page-title">misc.</h1>
+    <p class="back"><a href="index.html">home</a></p>
+
+    <!-- FOUR BOXES, like slide 4. put anything inside a box under its title. -->
+    <div class="misc-grid">
+
+      <section class="misc-box">
+        <h2 class="card-title">books</h2>
+      </section>
+
+      <section class="misc-box">
+        <h2 class="card-title">engineering</h2>
+      </section>
+
+      <section class="misc-box">
+        <h2 class="card-title">media</h2>
+      </section>
+
+      <section class="misc-box">
+        <h2 class="card-title">products</h2>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>

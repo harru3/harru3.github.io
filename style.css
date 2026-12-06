@@ -149,7 +149,8 @@ ul ul {
 }
 
 .projects .page-title,
-.notes-page .page-title {
+.notes-page .page-title,
+.misc-page .page-title {
   margin-bottom: 30px;
   font-family: var(--home-font);
   font-size: var(--home-name-size);
@@ -162,7 +163,8 @@ ul ul {
 
 /* "< back" in the top-right corner, level with the title */
 .projects .back,
-.notes-page .back {
+.notes-page .back,
+.misc-page .back {
   position: absolute;
   top: var(--home-top);
   right: var(--home-left);
@@ -171,7 +173,8 @@ ul ul {
 }
 
 .projects .back a,
-.notes-page .back a {
+.notes-page .back a,
+.misc-page .back a {
   color: var(--heading-color);
   font-family: var(--home-font);
   font-size: var(--back-size);
@@ -183,7 +186,9 @@ ul ul {
 .projects .back a:hover,
 .projects .back a:focus-visible,
 .notes-page .back a:hover,
-.notes-page .back a:focus-visible {
+.notes-page .back a:focus-visible,
+.misc-page .back a:hover,
+.misc-page .back a:focus-visible {
   background-color: var(--heading-color);
   color: var(--background);
   outline: none;
@@ -257,6 +262,35 @@ ul ul {
 
 .swerve .media.video { aspect-ratio: 149 / 227; }
 .swerve .media.photo { aspect-ratio: 292 / 227; }
+
+/* the little note under the music video, with a line pointing up at it */
+.swerve .video-box {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.swerve .caption {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 77%;
+  color: var(--text-color);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.swerve .caption::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: -2px;
+  width: 23px;
+  height: 15px;
+  background: linear-gradient(to top right,
+    transparent calc(50% - 0.6px), currentColor, transparent calc(50% + 0.6px));
+}
 
 /* the music video fills its box (trims a little off the top and bottom;
    change cover to contain to show the whole frame with gray bars instead) */
@@ -349,6 +383,16 @@ ul ul {
   }
 
   .swerve .side { gap: 16px; }
+
+  /* phones: caption sits right under the video, no line */
+  .swerve .caption {
+    position: static;
+    display: block;
+    margin-top: 6px;
+    white-space: normal;
+  }
+
+  .swerve .caption::before { content: none; }
 
   .rabbit .side,
   .swerve .media.render,
@@ -487,6 +531,52 @@ ul ul {
 }
 
 /* =========================================================
+   MISC PAGE — four boxes from slide 4 (same size as the project boxes)
+   ========================================================= */
+.misc-page .page {
+  max-width: none;
+  margin: 0;
+  padding: var(--home-top) var(--home-left) 80px;
+}
+
+.misc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--card-width)));
+  gap: 74px 55px;               /* the slide's spacing between boxes */
+}
+
+.misc-box {
+  aspect-ratio: 820 / 699;      /* the slide's box shape */
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.misc-box .card-title {
+  font-size: var(--misc-title-size, 24px);
+}
+
+@media (max-width: 700px) {
+  .misc-page .page {
+    padding: 32px 16px 48px;
+  }
+
+  .misc-page .back {
+    top: 32px;
+    right: 16px;
+  }
+
+  .misc-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .misc-box {
+    --misc-title-size: 20px;
+  }
+}
+
+/* =========================================================
    HOMEPAGE — left-aligned layout from slide 1
    ========================================================= */
 .home .page {
@@ -549,6 +639,11 @@ body.home {
 
 .home .bio a {
   color: inherit;
+  text-underline-offset: 3px;
+}
+
+.home .bio .handle {
+  text-decoration: underline;   /* underlined like the slide (it's a discord name, not a link) */
   text-underline-offset: 3px;
 }
 

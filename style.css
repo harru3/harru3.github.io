@@ -288,8 +288,8 @@ ul ul {
   top: -2px;
   width: 23px;
   height: 15px;
-  background: linear-gradient(to top right,
-    transparent calc(50% - 0.6px), currentColor, transparent calc(50% + 0.6px));
+  /* a 1px line with a filled arrowhead at the video end, like the slide */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 15'%3E%3Cline x1='23' y1='15' x2='4.2' y2='2.7' stroke='%23595959' stroke-width='1'/%3E%3Cpath d='M0 0 L5.2 1.2 L3.2 4.2 Z' fill='%23595959'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
 }
 
 /* the music video fills its box (trims a little off the top and bottom;
@@ -593,8 +593,11 @@ ul ul {
   aspect-ratio: 820 / 699;      /* the slide's box shape */
 }
 
+/* box titles sit where the slide has them: the text starts ~15 units in
+   from the box's left edge, its baseline ~38 units down */
 .misc-box .card-title {
-  font-size: var(--misc-title-size, 24px);
+  padding: calc(14.7 * var(--u)) 7px 22px calc(14.6 * var(--u));
+  font-size: var(--misc-title-size, max(16px, 24 * var(--u)));
 }
 
 .misc-item {
@@ -619,7 +622,7 @@ ul ul {
 .misc-item figcaption,
 .misc-photo .caption {
   color: var(--text-color);
-  font-size: max(9px, 16 * var(--u));
+  font-size: max(9px, var(--fs, 16) * var(--u));
   font-style: italic;
   line-height: 1.15;
   text-align: center;
@@ -643,6 +646,9 @@ ul ul {
   aspect-ratio: 382 / 475;
   object-fit: cover;
   box-shadow: calc(15 * var(--u)) calc(15 * var(--u)) calc(9 * var(--u)) rgba(0, 0, 0, 0.5);
+  /* the slide's 2.25pt dark outline, centred on the photo's edge */
+  outline: max(1px, 2.25 * var(--u)) solid var(--text-color);
+  outline-offset: min(-0.5px, -1.125 * var(--u));
 }
 
 .misc-photo .caption {
@@ -694,6 +700,7 @@ ul ul {
 
   .misc-canvas .card-title {
     grid-column: 1 / -1;
+    padding: 10px 7px 22px;
     margin-bottom: -6px;
   }
 

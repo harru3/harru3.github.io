@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
   <script>
     // hide the page until the intro animation is ready (shows anyway after 2s if something breaks)
     document.documentElement.classList.add('js');
@@ -22,25 +22,138 @@
 
     <h1 class="page-title">misc</h1>
     <p class="back"><a href="index.html">home</a></p>
+    <p class="misc-tagline">stuff that i like</p>
 
-    <!-- FOUR BOXES, like slide 4. put anything inside a box under its title. -->
+    <!-- Boxes from the misc slide. Each picture is placed like on the slide:
+         --x / --y = where its top-left corner sits in the box (box is 820 x 699)
+         --w / --h = its size, --cy = how far below the picture's top the caption starts
+         (--cx = the caption's centre, --cw = its width) -->
     <div class="misc-grid">
 
       <section class="misc-box">
-        <h2 class="card-title">books</h2>
+        <div class="misc-canvas">
+          <h2 class="card-title">books</h2>
+          <figure class="misc-item" style="--x:52; --y:64; --w:200; --h:133; --cx:100; --cy:137; --cw:148">
+            <img class="media" src="images/misc/tbp-trilogy.jpg" alt="tbp trilogy">
+            <figcaption>tbp trilogy</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:346; --y:64; --w:86; --h:133; --cx:43; --cy:137; --cw:148">
+            <img class="media" src="images/misc/almanack-naval.jpg" alt="the almanack of naval ravikant">
+            <figcaption>the almanack of naval ravikant</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:536; --y:40; --w:88; --h:133; --cx:44; --cy:137; --cw:148">
+            <img class="media" src="images/misc/view-from-the-stars.jpg" alt="a view from the stars">
+            <figcaption>a view from the stars</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:676; --y:48; --w:88; --h:133; --cx:44; --cy:137; --cw:148">
+            <img class="media" src="images/misc/to-hold-up-the-sky.jpg" alt="to hold up the sky">
+            <figcaption>to hold up the sky</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:189; --y:233; --w:84; --h:133; --cx:42; --cy:137; --cw:148">
+            <img class="media" src="images/misc/wandering-earth.jpg" alt="the wandering earth">
+            <figcaption>the wandering earth</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:367; --y:271; --w:85; --h:133; --cx:43; --cy:137; --cw:148">
+            <img class="media" src="images/misc/deep-work.jpg" alt="deep work">
+            <figcaption>deep work</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:537; --y:254; --w:87; --h:133; --cx:44; --cy:136; --cw:148">
+            <img class="media" src="images/misc/2001-space-odyssey.jpg" alt="2001: a space odyssey">
+            <figcaption>2001: a space odyssey</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:703; --y:301; --w:79; --h:133; --cx:40; --cy:137; --cw:148">
+            <img class="media" src="images/misc/rendezvous-with-rama.jpg" alt="rendezvous with rama">
+            <figcaption>rendezvous with rama</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:64; --y:378; --w:87; --h:133; --cx:44; --cy:137; --cw:148">
+            <img class="media" src="images/misc/ball-lightning.jpg" alt="ball lightning">
+            <figcaption>ball lightning</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:212; --y:472; --w:86; --h:133; --cx:43; --cy:137; --cw:148">
+            <img class="media" src="images/misc/six-easy-pieces.jpg" alt="six easy pieces">
+            <figcaption>six easy pieces</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:386; --y:466; --w:79; --h:133; --cx:40; --cy:137; --cw:148">
+            <img class="media" src="images/misc/meditations.jpg" alt="meditations">
+            <figcaption>meditations</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:542; --y:463; --w:90; --h:133; --cx:45; --cy:137; --cw:148">
+            <img class="media" src="images/misc/skin-in-the-game.jpg" alt="skin in the game">
+            <figcaption>skin in the game</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="misc-box">
-        <h2 class="card-title">engineering</h2>
+        <div class="misc-canvas">
+          <h2 class="card-title">objects</h2>
+          <figure class="misc-item" style="--x:326; --y:37; --w:147; --h:147; --cx:73.5; --cy:150; --cw:173">
+            <img class="media" src="images/misc/p2s.jpg" alt="p2s">
+            <figcaption>p2s</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:606; --y:100; --w:135; --h:135; --cx:67.5; --cy:138; --cw:173">
+            <img class="media" src="images/misc/casio-f91w.png" alt="casio f-91w">
+            <figcaption>casio f-91w</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:99; --y:164; --w:135; --h:187; --cx:67.5; --cy:190; --cw:173">
+            <img class="media" src="images/misc/kindle.jpg" alt="kindle">
+            <figcaption>kindle</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:390; --y:314; --w:93; --h:125; --cx:50.5; --cy:131; --cw:173">
+            <img class="media" src="images/misc/nothing-ear-2.png" alt="nothing ear (2)">
+            <figcaption>nothing ear (2)</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:582; --y:442; --w:163; --h:158; --cx:81.5; --cy:166; --cw:245">
+            <img class="media" src="images/misc/lamy-safari.jpg" alt="lamy safari">
+            <figcaption>lamy safari</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:95; --y:471; --w:162; --h:145; --cx:81; --cy:145; --cw:208">
+            <img class="media" src="images/misc/xps-13.png" alt="xps 13">
+            <figcaption>xps 13</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="misc-box">
-        <h2 class="card-title">media</h2>
+        <div class="misc-canvas">
+          <h2 class="card-title">media</h2>
+          <figure class="misc-item" style="--x:254; --y:50; --w:148; --h:219; --cx:73.5; --cy:222; --cw:187">
+            <img class="media" src="images/misc/serial-experiments-lain.jpg" alt="serial experiments lain">
+            <figcaption>serial experiments lain</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:624; --y:95; --w:180; --h:180; --cx:89.5; --cy:183; --cw:187">
+            <img class="media" src="images/misc/ye.jpg" alt="ye">
+            <figcaption>ye</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:421; --y:114; --w:180; --h:180; --cx:89.5; --cy:183; --cw:187">
+            <img class="media" src="images/misc/ballads-1.jpg" alt="ballads 1">
+            <figcaption>ballads 1</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:52; --y:118; --w:151; --h:214; --cx:75.5; --cy:217; --cw:187">
+            <img class="media" src="images/misc/ergo-proxy.jpg" alt="ergo proxy">
+            <figcaption>ergo proxy</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:341; --y:389; --w:180; --h:180; --cx:90.5; --cy:184; --cw:187">
+            <img class="media" src="images/misc/ss-pop-1.jpg" alt="SS-POP 1">
+            <figcaption>SS-POP 1</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:604; --y:389; --w:147; --h:220; --cx:73.5; --cy:224; --cw:187">
+            <img class="media" src="images/misc/end-of-evangelion.jpg" alt="neon genesis evangelion">
+            <figcaption>neon genesis evangelion</figcaption>
+          </figure>
+          <figure class="misc-item" style="--x:106; --y:419; --w:180; --h:180; --cx:89.5; --cy:184; --cw:187">
+            <img class="media" src="images/misc/ramko-helvetica.jpg" alt="ramko helvetica">
+            <figcaption>ramko helvetica</figcaption>
+          </figure>
+        </div>
       </section>
 
-      <section class="misc-box">
-        <h2 class="card-title">products</h2>
-      </section>
+      <div class="misc-photo">
+        <div class="misc-canvas">
+          <img class="media" src="images/misc/dorm.jpg" alt="me in my dorm">
+          <p class="caption">me in my dorm<svg class="arrow" viewBox="0 0 47 47" aria-hidden="true"><line x1="47" y1="47" x2="3" y2="3"/><path d="M0 0 L7.5 2.6 L2.6 7.5 Z"/></svg></p>
+        </div>
+      </div>
 
     </div>
   </div>

@@ -548,12 +548,25 @@ ul ul {
 }
 
 /* =========================================================
-   MISC PAGE — four boxes from slide 4 (same size as the project boxes)
+   MISC PAGE — the misc slide: three boxes of pictures + a photo
    ========================================================= */
 .misc-page .page {
   max-width: none;
   margin: 0;
   padding: var(--home-top) var(--home-left) 80px;
+}
+
+.misc-page .page-title {
+  margin-bottom: 14px;          /* closer than other pages: the tagline sits under it */
+}
+
+.misc-tagline {
+  margin: 0 0 26px;
+  color: var(--heading-color);
+  font-family: var(--home-font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .misc-grid {
@@ -562,15 +575,168 @@ ul ul {
   gap: 74px 55px;               /* the slide's spacing between boxes */
 }
 
+.misc-box,
+.misc-photo {
+  container-type: inline-size;  /* pictures + captions scale with the box */
+}
+
 .misc-box {
-  aspect-ratio: 820 / 699;      /* the slide's box shape */
   background: var(--background);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
 }
 
+/* one slide unit; the box is 820 units wide */
+.misc-canvas {
+  --u: calc(100cqw / 820);
+  position: relative;
+  aspect-ratio: 820 / 699;      /* the slide's box shape */
+}
+
 .misc-box .card-title {
   font-size: var(--misc-title-size, 24px);
+}
+
+.misc-item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+}
+
+.misc-item img,
+.misc-photo img {
+  display: block;               /* beats .fade-up's inline-block */
+  width: 100%;
+}
+
+.misc-item img {
+  aspect-ratio: var(--w) / var(--h);
+  object-fit: cover;
+}
+
+.misc-item figcaption,
+.misc-photo .caption {
+  color: var(--text-color);
+  font-size: max(9px, 16 * var(--u));
+  font-style: italic;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.misc-item figcaption {
+  position: absolute;
+  left: calc(var(--cx) * var(--u));
+  top: calc(var(--cy) * var(--u));
+  width: calc(var(--cw) * var(--u));
+  padding-top: calc(7 * var(--u));   /* the slide's text-box inset */
+  transform: translateX(-50%);
+}
+
+/* the dorm photo, in the empty corner under "objects" */
+.misc-photo img {
+  position: absolute;
+  left: calc(194 * var(--u));
+  top: calc(76 * var(--u));
+  width: calc(382 * var(--u));
+  aspect-ratio: 382 / 475;
+  object-fit: cover;
+  box-shadow: calc(15 * var(--u)) calc(15 * var(--u)) calc(9 * var(--u)) rgba(0, 0, 0, 0.5);
+}
+
+.misc-photo .caption {
+  position: absolute;
+  left: calc(431 * var(--u));
+  top: calc(623 * var(--u));
+  width: calc(187 * var(--u));
+  margin: 0;
+  padding-top: calc(7 * var(--u));
+}
+
+/* the little arrow from the caption up to the photo */
+.misc-photo .arrow {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: calc(47 * var(--u));
+  height: calc(47 * var(--u));
+  overflow: visible;
+}
+
+.misc-photo .arrow line {
+  stroke: var(--text-color);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.misc-photo .arrow path {
+  fill: var(--text-color);
+}
+
+/* small screens: one box per row */
+@media (max-width: 1200px) {
+  .misc-grid {
+    grid-template-columns: minmax(0, var(--card-width));
+  }
+}
+
+/* narrow boxes (phones): pictures in a tidy grid instead of scattered */
+@container (max-width: 480px) {
+  .misc-canvas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+    align-items: start;
+    aspect-ratio: auto;
+    padding: 0 12px 18px;
+  }
+
+  .misc-canvas .card-title {
+    grid-column: 1 / -1;
+    margin-bottom: -6px;
+  }
+
+  .misc-item,
+  .misc-item figcaption {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+
+  .misc-item img {
+    height: 110px;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .misc-item figcaption {
+    padding-top: 6px;
+    font-size: 11px;
+  }
+
+  /* the photo: full width with its caption underneath */
+  .misc-photo .misc-canvas {
+    display: block;
+    padding: 0;
+  }
+
+  .misc-photo img,
+  .misc-photo .caption {
+    position: static;
+    width: 100%;
+  }
+
+  .misc-photo img {
+    box-shadow: var(--card-shadow);
+  }
+
+  .misc-photo .caption {
+    padding-top: 12px;
+    font-size: 13px;
+  }
+
+  .misc-photo .arrow { display: none; }
 }
 
 @media (max-width: 700px) {
@@ -584,7 +750,6 @@ ul ul {
   }
 
   .misc-grid {
-    grid-template-columns: 1fr;
     gap: 32px;
   }
 

@@ -84,6 +84,7 @@ const notes = [...board.querySelectorAll('.note')].map(el => ({
 
 let topZ = notes.length;
 let boardW = 0, boardH = 0;
+let started = false;         // true once the notes are laid out
 
 // note width grows a little with how much it says
 function noteWidth(el) {
@@ -331,6 +332,7 @@ addEventListener('scroll', followPointer, { passive: true });
 
 // --- reload: scatter again and glide everything to the new spots ---
 reloadButton.addEventListener('click', () => {
+  if (!started) return;
   reloadButton.classList.remove('spin');
   void reloadButton.offsetWidth;          // restart the ripple
   reloadButton.classList.add('spin');
@@ -346,7 +348,7 @@ let resizeTimer;
 addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (Math.abs(board.clientWidth - boardW) < 2) return;
+    if (!started || Math.abs(board.clientWidth - boardW) < 2) return;
     unfocus();
     scatter();
     const now = performance.now();
@@ -356,18 +358,26 @@ addEventListener('resize', () => {
 });
 
 // --- first scatter: notes rise into place one after another ---
-scatter();
-const RISE_PX = reduceMotion ? 0 : 40;
-[...notes].sort((a, b) => a.ty - b.ty).forEach((n, i) => {
-  const delay = 200 + i * 35;
-  const ty = n.ty;
-  n.x = n.tx;
-  n.y = n.ty = ty + RISE_PX;
-  render(n);
-  n.el.style.transitionDelay = delay + 'ms';   // fade in...
-  setTimeout(() => {                            // ...as it rises into place
-    if (n.ty === ty + RISE_PX) n.ty = ty;
-    wake();
-  }, delay);
-});
-requestAnimationFrame(() => board.classList.add('shown'));
+// (waits for the font first, at most 1.2s, so every note is measured at its real size)
+function start() {
+  started = true;
+  scatter();
+  const RISE_PX = reduceMotion ? 0 : 40;
+  [...notes].sort((a, b) => a.ty - b.ty).forEach((n, i) => {
+    const delay = 200 + i * 35;
+    const ty = n.ty;
+    n.x = n.tx;
+    n.y = n.ty = ty + RISE_PX;
+    render(n);
+    n.el.style.transitionDelay = delay + 'ms';   // fade in...
+    setTimeout(() => {                            // ...as it rises into place
+      if (n.ty === ty + RISE_PX) n.ty = ty;
+      wake();
+    }, delay);
+  });
+  requestAnimationFrame(() => board.classList.add('shown'));
+}
+Promise.race([
+  document.fonts.load(getComputedStyle(board).font).catch(() => {}),
+  new Promise(done => setTimeout(done, 1200)),
+]).then(start);

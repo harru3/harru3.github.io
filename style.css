@@ -1,29 +1,15 @@
 /* body font, stored in the fonts folder so it shows on every device */
 @font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("fonts/atkinson-regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("fonts/atkinson-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("fonts/atkinson-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("fonts/atkinson-bolditalic.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Inter";
+  src: url("fonts/inter-italic.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
 }
@@ -32,7 +18,7 @@
    STYLE SETTINGS — change these to restyle the whole site
    ========================================================= */
 :root {
-  --font: "Atkinson Hyperlegible", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --background: #ffffff;
   --heading-color: #000000;   /* name + nav links */
@@ -73,8 +59,8 @@
   --home-nav-size: 21px;
   --home-nav-weight: 500;
   --home-nav-tab: 36px;       /* tab stops between the links (Slides uses 36) */
-  --home-bio-size: 16px;
-  --home-text-size: 16px;     /* lists + their headings */
+  --home-bio-size: 15px;
+  --home-text-size: 15px;     /* lists + their headings */
 }
 
 /* ========================================================= */

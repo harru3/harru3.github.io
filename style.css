@@ -285,8 +285,8 @@ ul ul {
 
 .ribworks .card-media {
   grid-template-columns: 579fr 196fr;
-  gap: 14px;
-  padding-right: 29px;
+  gap: 23px;
+  padding-right: 20px;
 }
 
 .ribworks .media.main { aspect-ratio: 1600 / 905; }
@@ -369,7 +369,7 @@ ul ul {
 .card-text {
   display: grid;
   grid-template-columns: 539fr 279fr;
-  padding: 8px 9px 0;     /* the slide's text-box inset */
+  padding: 18px 9px 0;    /* space under the pictures, like the slide */
   font-size: var(--card-text-size);
   line-height: 1.15;
 }

@@ -263,6 +263,51 @@ ul ul {
 .rabbit .media.top { aspect-ratio: 187 / 202; }
 .rabbit .media.bottom { aspect-ratio: 187 / 194; }
 
+/* ribWorks: app screenshot on the left; start screen + note box on the right */
+.ribworks .card-title a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: background-color var(--bar-fade) ease, color var(--bar-fade) ease;
+}
+
+.ribworks .card-title a:hover,
+.ribworks .card-title a:focus-visible {
+  background-color: var(--heading-color);
+  color: var(--background);
+  outline: none;
+}
+
+.ribworks .hint {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ribworks .card-media {
+  grid-template-columns: 579fr 196fr;
+  gap: 14px;
+  padding-right: 29px;
+}
+
+.ribworks .media.main { aspect-ratio: 1600 / 905; }
+.ribworks .media.top { aspect-ratio: 196 / 99; }
+.ribworks .side { gap: 13px; }
+
+.ribworks .note-box {
+  display: grid;
+  flex: 1;                 /* fills the rest of the column */
+  place-items: center;
+  min-height: 90px;
+  background: var(--media-bg);
+  border: 1px solid var(--card-border);
+  color: var(--heading-color);
+  font-size: var(--card-text-size);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ribworks .card-text .about { max-width: 745px; }
+
 /* differential swerve: gif on the left; render, video and photo on the right */
 .swerve .card-media { grid-template-columns: 332fr 469fr; gap: 0 19px; }
 .swerve .side { gap: 0; }
@@ -396,6 +441,11 @@ ul ul {
   .mouse .card-media {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .ribworks .card-media {
+    grid-template-columns: 1fr;
+    padding-right: 0;
   }
 
   .swerve .side { gap: 16px; }
